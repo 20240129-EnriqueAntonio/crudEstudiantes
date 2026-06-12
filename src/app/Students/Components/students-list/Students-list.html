@@ -1,0 +1,175 @@
+<div class="p-6">
+
+  <!-- HEADER -->
+  <div class="flex items-center justify-between mb-6">
+
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800">
+        Estudiantes
+      </h1>
+
+      <p class="text-gray-500 mt-1">
+        Lista de estudiantes registrados
+      </p>
+    </div>
+    <p  class="text-gray-500 mt-1">Total Estudiantes:{{ students().length }}</p>
+
+    <button
+      (click)="crear()"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition duration-200"
+    >
+      Nuevo estudiante
+    </button>
+
+
+    <button (click)="Salir()"    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition duration-200"
+    >
+      Salir
+    </button>
+
+
+
+  </div>
+
+<app-student-detail
+  [student]="studentSeleccionado()">
+</app-student-detail>
+
+
+  <!-- TABLA -->
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+
+    <div class="overflow-x-auto">
+
+      <table class="min-w-full">
+
+        <!-- THEAD -->
+        <thead class="bg-gray-100 border-b">
+
+          <tr>
+
+
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+              Nombre
+            </th>
+
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+              Correo
+            </th>
+
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+              Edad
+            </th>
+
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+              Carrera
+            </th>
+
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+              Grado
+            </th>
+
+            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+              Grupo
+            </th>
+
+            <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
+              Acciones
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <!-- TBODY -->
+        <tbody>
+
+          @for (student of students(); track student.id) {
+
+            <tr class="border-b hover:bg-gray-50 transition duration-200">
+
+
+
+              <td class="px-6 py-4 font-medium text-gray-800">
+                {{ student.nombre }}
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                {{ student.correo }}
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                {{ student.edad }}
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                {{ student.carrera }}
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                {{ student.grado }}
+              </td>
+
+              <td class="px-6 py-4 text-gray-600">
+                {{ student.grupo }}
+              </td>
+
+              <!-- BOTONES -->
+              <td class="px-6 py-4">
+
+                <div class="flex items-center justify-center gap-2">
+
+                  <!-- DETALLE -->
+                  <button
+                    (click)="detalle(student)"
+                    class="bg-sky-500 hover:bg-sky-600 text-white px-3 py-1 rounded-lg text-sm transition duration-200"
+                  >
+                    Ver
+                  </button>
+
+                  <!-- EDITAR -->
+                  <button
+                    (click)="editar(student.id!)"
+                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded-lg text-sm transition duration-200"
+                  >
+                    Editar
+                  </button>
+
+                  <!-- ELIMINAR -->
+                  <button
+                    (click)="eliminar(student.id!)"
+                    class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm transition duration-200"
+                  >
+                    Eliminar
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+
+              <td
+                colspan="8"
+                class="text-center py-10 text-gray-500"
+              >
+                No hay estudiantes registrados
+              </td>
+
+            </tr>
+
+
+          }
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
