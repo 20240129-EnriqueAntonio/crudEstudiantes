@@ -1,50 +1,47 @@
-<div class="p-6">
+<div class="min-h-screen bg-slate-100 p-6">
 
-  <!-- HEADER -->
-  <div class="flex items-center justify-between mb-6">
+  <div class="max-w-7xl mx-auto space-y-6">
 
-    <div>
-      <h1 class="text-3xl font-bold text-gray-800">
-        Estudiantes
-      </h1>
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h1 class="text-4xl font-bold text-slate-900">Estudiantes</h1>
+        <p class="text-slate-500 mt-2">Lista de estudiantes registrados</p>
+      </div>
 
-      <p class="text-gray-500 mt-1">
-        Lista de estudiantes registrados
-      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm text-slate-600 shadow-sm">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m0-12l7 4-7 4-7-4 7-4z" />
+            </svg>
+          </span>
+          Total Estudiantes: {{cantidad()}}
+        </span>
+
+        <button
+          (click)="crear()"
+          class="inline-flex items-center justify-center rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-200/40 transition duration-200 hover:bg-blue-700"
+        >
+          + Nuevo estudiante
+        </button>
+
+        <button
+          (click)="Salir()"
+          class="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-200/40 transition duration-200 hover:bg-slate-800"
+        >
+          Salir
+        </button>
+      </div>
     </div>
-    <p  class="text-gray-500 mt-1">Total Estudiantes:{{ students().length }}</p>
 
-    <button
-      (click)="crear()"
-      class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition duration-200"
-    >
-      Nuevo estudiante
-    </button>
-
-
-    <button (click)="Salir()"    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition duration-200"
-    >
-      Salir
-    </button>
-
-
-
-  </div>
-
-<app-student-detail
-  [student]="studentSeleccionado()">
-</app-student-detail>
+    <app-student-detail [student]="studentSeleccionado()"></app-student-detail>
 
 
   <!-- TABLA -->
-  <div class="bg-white rounded-2xl shadow overflow-hidden">
-
-    <div class="overflow-x-auto">
-
-      <table class="min-w-full">
-
-        <!-- THEAD -->
-        <thead class="bg-gray-100 border-b">
+    <div class="bg-white rounded-4xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-left">
+          <thead class="bg-slate-50 border-b border-slate-200">
 
           <tr>
 
@@ -86,31 +83,31 @@
 
           @for (student of students(); track student.id) {
 
-            <tr class="border-b hover:bg-gray-50 transition duration-200">
+            <tr class="border-b border-slate-200 hover:bg-slate-50 transition duration-200">
 
 
 
-              <td class="px-6 py-4 font-medium text-gray-800">
+              <td class="px-6 py-4 font-medium text-slate-900">
                 {{ student.nombre }}
               </td>
 
-              <td class="px-6 py-4 text-gray-600">
+              <td class="px-6 py-4 text-slate-600">
                 {{ student.correo }}
               </td>
 
-              <td class="px-6 py-4 text-gray-600">
+              <td class="px-6 py-4 text-slate-600">
                 {{ student.edad }}
               </td>
 
-              <td class="px-6 py-4 text-gray-600">
+              <td class="px-6 py-4 text-slate-600">
                 {{ student.carrera }}
               </td>
 
-              <td class="px-6 py-4 text-gray-600">
+              <td class="px-6 py-4 text-slate-600">
                 {{ student.grado }}
               </td>
 
-              <td class="px-6 py-4 text-gray-600">
+              <td class="px-6 py-4 text-slate-600">
                 {{ student.grupo }}
               </td>
 
@@ -119,28 +116,39 @@
 
                 <div class="flex items-center justify-center gap-2">
 
-                  <!-- DETALLE -->
                   <button
                     (click)="detalle(student)"
-                    class="bg-sky-500 hover:bg-sky-600 text-white px-3 py-1 rounded-lg text-sm transition duration-200"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-white transition duration-200 hover:bg-sky-600"
+                    title="Ver"
                   >
-                    Ver
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
                   </button>
 
-                  <!-- EDITAR -->
                   <button
                     (click)="editar(student.id!)"
-                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded-lg text-sm transition duration-200"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-white transition duration-200 hover:bg-amber-600"
+                    title="Editar"
                   >
-                    Editar
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 4h6a2 2 0 012 2v6" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5l3 3L8 19l-4 1 1-4L18.5 2.5z" />
+                    </svg>
                   </button>
 
-                  <!-- ELIMINAR -->
                   <button
                     (click)="eliminar(student.id!)"
-                    class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm transition duration-200"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-500 text-white transition duration-200 hover:bg-red-600"
+                    title="Eliminar"
                   >
-                    Eliminar
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 6v14a2 2 0 002 2h4a2 2 0 002-2V6" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 11v6M14 11v6" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" />
+                    </svg>
                   </button>
 
                 </div>

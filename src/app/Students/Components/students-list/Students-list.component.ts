@@ -1,5 +1,5 @@
 
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Students } from '../../models/Students';
 import { StudentService } from '../../Service/Student.service';
 import { Router, RouterModule } from '@angular/router';
@@ -17,34 +17,31 @@ import { AuthServiceTs } from '../../Service/auth.service';
 })
 export class StudentsList implements OnInit {
 
-
-
   students = signal<Students[]>([]);
   studentSeleccionado = signal<Students | undefined>(undefined);
-  //  injecion de dependencias
+     cantidad = signal<number>(0);
+
   private studentService=inject(StudentService);
   private authService=inject(AuthServiceTs);
   private router=inject(Router);
-
-
-
 
   ngOnInit():void{
      this.obtenerEstudiantes();
   }
 
+  obtenerEstudiantes(): void {
+    this.studentService.listar().subscribe({
+      next:(estudiante)=>{
 
- obtenerEstudiantes(): void {
- this.studentService.listar().subscribe({
-  next:(estudiante)=>{
-    this.students.set(estudiante);
-  },
-
-  error:(err)=>{
-    console.error('Error al obterner estudiantes',err)
+        console.log('Estudiantes listados:', estudiante,);
+        this.students.set(Array.isArray(estudiante) ? estudiante : []);
+        this.cantidad.set(this.students().length);
+      },
+      error:(err)=>{
+        console.error('Error al obtener estudiantes',err)
+      }
+    });
   }
- });
-    }
 
 
   eliminar(id:number){

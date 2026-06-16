@@ -56,8 +56,7 @@ export class AuthServiceTs {
     }
     // Notifica al backend para invalidar sesión
     return this.http.post(`${this.api}/logout`, {}, {
-      responseType: 'text' as 'json',
-      withCredentials: true,
+      responseType: 'text' as 'json'
     });
   }
 

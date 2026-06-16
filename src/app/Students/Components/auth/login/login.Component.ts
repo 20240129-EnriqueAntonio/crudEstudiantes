@@ -15,10 +15,7 @@ import { Router, RouterModule } from '@angular/router';
 export class LoginComponent {
 
   private fb = inject(FormBuilder);
-
   private authService =inject(AuthServiceTs);
-
-
   private router =inject(Router);
 
   cargando = false;
