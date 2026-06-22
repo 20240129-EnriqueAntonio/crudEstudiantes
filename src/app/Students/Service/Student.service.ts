@@ -9,22 +9,22 @@ import { Students } from '../models/Students';
   providedIn: 'root',
 })
 export class StudentService {
- private apiUrl = 'http://localhost:8080/Api/Students';
+  private apiUrl = 'http://localhost:8080/Api/Students';
   private http = inject(HttpClient);
-listar():Observable<Students[]>{
-  return this.http.get<Students[]>(`${this.apiUrl}/listar`);
-}
-crear(estudiante:Students):Observable<Students>{
-  return this.http.post<Students>(`${this.apiUrl}/crear`,estudiante)
-}
+  listar(): Observable<Students[]> {
+    return this.http.get<Students[]>(`${this.apiUrl}/listar`);
+  }
+  crear(estudiante: Students): Observable<Students> {
+    return this.http.post<Students>(`${this.apiUrl}/crear`, estudiante)
+  }
   actualizar(id: number, estudiante: Students): Observable<Students> {
     return this.http.put<Students>(`${this.apiUrl}/actualizar/${id}`, estudiante);
   }
-    eliminar(id: number): Observable<void> {
+  eliminar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/eliminar/${id}`);
   }
 
-    obtenerPorId(id: number): Observable<Students> {
+  obtenerPorId(id: number): Observable<Students> {
     return this.listar().pipe(
       map((students) => {
         const student = students.find((item) => item.id === id);

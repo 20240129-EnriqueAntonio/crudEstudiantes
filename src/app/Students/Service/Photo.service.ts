@@ -8,30 +8,28 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class PhotoService {
-  private apiUrl ='http://localhost:8080/Api/Students/fotos';
+  private apiUrl = 'http://localhost:8080/Api/Students/fotos';
 
-   private http=inject(HttpClient);
-
-
-
-subirFoto(estudianteId:number,file:File){
-  const formData = new FormData();
-  formData.append('file',file); //AGREGAMOS EL ARCHIVO AL FORMULARIO
-
-  return this.http.post(`${this.apiUrl}/${estudianteId}`,formData)
-}
+  private http = inject(HttpClient);
 
 
-  obtenerFoto(estudianteid:number){
-  return this.http.get<Blob>(
-    `${this.apiUrl}/${estudianteid}`,
-    {
-      responseType: 'blob' as 'json'
-      //la respuesta no es json es Blob
-      // engañamos al tipado
-    }
-  );
-}
+
+  subirFoto(estudianteId: number, file: File) {
+    const datosFormulario = new FormData();
+    datosFormulario.append('file', file);
+    return this.http.post(`${this.apiUrl}/${estudianteId}`, datosFormulario)
+  }
+
+
+  obtenerFoto(estudianteid: number) {
+    return this.http.get<Blob>(
+      `${this.apiUrl}/${estudianteid}`,
+      {
+        responseType: 'blob' as 'json'
+
+      }
+    );
+  }
 }
 
 

@@ -6,37 +6,29 @@ import { RegisterComponent } from './Students/Components/auth/register/register.
 import { authGuard } from './Students/guards/auth.guard';
 
 export const routes: Routes = [
-  //  definimos las rutas de nuestros componentes
-  // login (publica)
-     {
-    path:'',
-    component:LoginComponent
-   },
-
-  // registro (publica)
   {
-    path:'register',
-    component:RegisterComponent
+    path: '',
+    component: LoginComponent
+  },
+  {
+    path: 'register',
+    component: RegisterComponent
   },
 
-  // lista (protegida)
   {
-    path:'list',
-    component:StudentsList,
-    canActivate:[authGuard]
+    path: 'list',
+    component: StudentsList,
+    canActivate: [authGuard]
   },
-  // crear (protegida)
-   {
-    path:'crear',
-    component:StudentForm,
-    canActivate:[authGuard]
-   },
-  // Editar (protegida)
-   {
-  path:'editar/:id',
-    component:StudentForm,
-    canActivate:[authGuard]
-   },
 
-
+  {
+    path: 'crear',
+    component: StudentForm,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'editar/:id',
+    component: StudentForm,
+    canActivate: [authGuard]
+  },
 ];

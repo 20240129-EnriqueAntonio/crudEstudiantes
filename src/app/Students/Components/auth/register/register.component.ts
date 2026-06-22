@@ -12,15 +12,15 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class RegisterComponent {
 
-  private fb = inject(FormBuilder);
+  private formularioReactivo = inject(FormBuilder);
   private authService = inject(AuthServiceTs);
-  private router = inject(Router);
+  private enrutador = inject(Router);
 
   cargando = false;
   error = '';
   exito = false;
 
-  form = this.fb.nonNullable.group({
+  form = this.formularioReactivo.nonNullable.group({
     nombre: [
       '',
       Validators.required
@@ -61,7 +61,7 @@ export class RegisterComponent {
       next: () => {
         this.cargando = false;
         this.exito = true;
-        this.router.navigate(['/']);
+        this.enrutador.navigate(['/']);
       },
       error: (err) => {
         this.error =
