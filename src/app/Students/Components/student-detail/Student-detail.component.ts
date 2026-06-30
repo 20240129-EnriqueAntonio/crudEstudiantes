@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, input, signal, effect, SimpleChanges, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, SimpleChanges, Input } from '@angular/core';
 import { Students } from '../../models/Students';
-import { PhotoService } from '../../Service/Photo.service';
+
 
 @Component({
   selector: 'app-student-detail',
@@ -12,16 +12,17 @@ import { PhotoService } from '../../Service/Photo.service';
 })
 export class StudentDetail {
 
-
+  private readonly API_FOTOS =
+    'http://localhost:8080/Api/Students/fotos';
 
 
   fotoUrl: string = '';
-  //
-  @Input() student?: Students;  // recibimos un students de parte del componente padre
 
+  @Input() estudiante?: Students;
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.student?.id) {
-      this.fotoUrl = `http://localhost:8080/Api/Students/fotos/${this.student.id}`;
+
+    if (this.estudiante?.id) {
+      this.fotoUrl = `${this.API_FOTOS}/${this.estudiante.id}`;
     } else {
       this.fotoUrl = '';
     }

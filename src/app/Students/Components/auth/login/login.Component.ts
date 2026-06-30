@@ -53,8 +53,8 @@ export class LoginComponent {
       correo,
       password
     ).subscribe({
-      next: (token) => {
-        this.authService.guardarSesion(token as string);
+      next: (cookie) => {
+        this.authService.guardarSesion(cookie as string);
         this.enrutador.navigate(['/list']);
       },
       error: () => {

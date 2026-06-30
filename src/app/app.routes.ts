@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { StudentsList } from './Students/Components/students-list/Students-list.component';
-import { StudentForm } from './Students/Components/student-form/Student-form.component';
+import { StudentsListComponent } from './Students/Components/students-list/Students-list.component';
+import { StudentFormComponent } from './Students/Components/student-form/Student-form.component';
 import { LoginComponent } from './Students/Components/auth/login/login.Component';
 import { RegisterComponent } from './Students/Components/auth/register/register.component';
 import { authGuard } from './Students/guards/auth.guard';
@@ -17,18 +17,18 @@ export const routes: Routes = [
 
   {
     path: 'list',
-    component: StudentsList,
+    component: StudentsListComponent,
     canActivate: [authGuard]
   },
 
   {
     path: 'crear',
-    component: StudentForm,
+    component: StudentFormComponent,
     canActivate: [authGuard]
   },
   {
     path: 'editar/:id',
-    component: StudentForm,
+    component: StudentFormComponent,
     canActivate: [authGuard]
   },
 ];

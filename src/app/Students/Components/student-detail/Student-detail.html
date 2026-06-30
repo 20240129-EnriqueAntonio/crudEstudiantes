@@ -1,4 +1,4 @@
-@if (student) {
+@if (estudiante) {
 <div class="bg-white rounded-2xl shadow p-6 mb-6">
   <div class="flex flex-col md:flex-row items-center gap-6">
 
@@ -13,11 +13,11 @@
     <div class="flex-1 w-full">
       <!-- NOMBRE Y CORREO (Originales) -->
       <h2 class="text-4xl font-bold text-gray-800">
-        {{ student.nombre }}
+        {{ estudiante.nombre }}
       </h2>
 
       <p class="text-gray-500 mt-1">
-        {{ student.correo }}
+        {{ estudiante.correo }}
       </p>
 
       <!-- CONTENEDORES DE INFORMACIÓN NUEVOS Y MODERNOS -->
@@ -33,7 +33,7 @@
             </svg>
             <span class="text-xs font-bold uppercase tracking-wider">Edad</span>
           </div>
-          <h3 class="font-semibold text-gray-800 text-lg">{{ student.edad }} años</h3>
+          <h3 class="font-semibold text-gray-800 text-lg">{{ estudiante.edad }} años</h3>
         </div>
 
         <!-- CARRERA -->
@@ -48,7 +48,8 @@
             </svg>
             <span class="text-xs font-bold uppercase tracking-wider">Carrera</span>
           </div>
-          <h3 class="font-semibold text-gray-800 text-lg truncate" title="{{ student.carrera }}">{{ student.carrera }}
+          <h3 class="font-semibold text-gray-800 text-lg truncate" title="{{ estudiante.carrera }}">{{
+            estudiante.carrera }}
           </h3>
         </div>
 
@@ -62,7 +63,7 @@
             </svg>
             <span class="text-xs font-bold uppercase tracking-wider">Grado</span>
           </div>
-          <h3 class="font-semibold text-gray-800 text-lg capitalize">{{ student.grado }}</h3>
+          <h3 class="font-semibold text-gray-800 text-lg capitalize">{{ estudiante.grado }}</h3>
         </div>
 
         <!-- GRUPO -->
@@ -76,7 +77,7 @@
             </svg>
             <span class="text-xs font-bold uppercase tracking-wider">Grupo</span>
           </div>
-          <h3 class="font-semibold text-gray-800 text-lg uppercase">{{ student.grupo }}</h3>
+          <h3 class="font-semibold text-gray-800 text-lg uppercase">{{estudiante.grupo }}</h3>
         </div>
 
       </div>

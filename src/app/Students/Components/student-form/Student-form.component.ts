@@ -8,7 +8,8 @@ import { Students } from '../../models/Students';
 import { PhotoService } from '../../Service/Photo.service';
 import { ChangeDetectorRef } from '@angular/core';
 import { StudentPhoto } from '../../models/StudentPhoto';
-import { fileURLToPath } from 'node:url';
+import { routes } from '../../../app.routes';
+
 
 @Component({
   selector: 'app-student-form',
@@ -19,7 +20,7 @@ import { fileURLToPath } from 'node:url';
   templateUrl: './Student-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StudentForm implements OnInit {
+export class StudentFormComponent implements OnInit {
 
 
   private formularioReactivo = inject(FormBuilder);
@@ -30,15 +31,14 @@ export class StudentForm implements OnInit {
   private detectorCambios = inject(ChangeDetectorRef);
 
 
+  private readonly tamanoMaximoImagen = 2 * 1024 * 1024
   editando = false;
-  studentId?: number;
+  estudianteId?: number;
   previewUrl?: string;
-  selectedFile?: File;
+  archivoSelecionado?: File;
 
   error: string = '';
-  volver() {
-    this.enrutador.navigate(['/list']);
-  }
+
 
 
 
@@ -56,14 +56,40 @@ export class StudentForm implements OnInit {
 
 
   ngOnInit(): void {
-    const id = this.rutaActual.snapshot.paramMap.get('id')
-    if (id) {
-      this.editando = true;
-      this.studentId = Number(id);
-      this.cargarEstudiante(this.studentId);
-    }
+    this.inicializarModoEdicion();
   }
 
+  volver(): void {
+    this.irAListado();
+  }
+
+  irAListado(): void {
+    this.enrutador.navigate(['/list'])
+  }
+
+  inicializarModoEdicion(): void {
+    const id = this.rutaActual.snapshot.paramMap.get('id');
+    if (!id) {
+      return
+    }
+    this.editando = true;
+    this.estudianteId = Number(id);
+    this.cargarEstudiante(this.estudianteId)
+  }
+
+
+  guardar(): void {
+    if (this.formulario.invalid) {
+      this.formulario.markAllAsTouched();
+      return;
+    }
+    const estudiante = this.formulario.getRawValue();
+    if (this.editando && this.estudianteId) {
+      this.actualizarEstudiante(estudiante);
+      return;
+    }
+    this.crearEstudiante(estudiante);
+  }
 
   cargarEstudiante(id: number) {
     this.studentService.obtenerPorId(id).subscribe({
@@ -82,30 +108,18 @@ export class StudentForm implements OnInit {
 
 
 
-  guardar(): void {
-    if (this.formulario.invalid) {
-      this.formulario.markAllAsTouched();
-      return;
-    }
-    const estudiante = this.formulario.getRawValue();
-    if (this.editando && this.studentId) {
-      this.actualizarEstudiante(estudiante);
-      return;
-    }
-    this.crearEstudiante(estudiante);
-  }
 
 
 
   actualizarEstudiante(estudiante: Students): void {
-    this.studentService.actualizar(this.studentId!, estudiante).subscribe(
+    this.studentService.actualizar(this.estudianteId!, estudiante).subscribe(
       {
         next: () => {
-          if (this.selectedFile) {
-            this.subirFoto(this.studentId!);
+          if (this.archivoSelecionado) {
+            this.subirFoto(this.estudianteId!);
             return
           }
-          this.enrutador.navigate(['/list']); //al finalizar llega hasta
+          this.irAListado(); //al finalizar llega hasta
         },
         error: (err) => {
           console.error(err);
@@ -119,12 +133,12 @@ export class StudentForm implements OnInit {
     this.studentService.crear(estudiante)
       .subscribe({
         next: (studentCreado) => {
-          if (this.selectedFile) {
+          if (this.archivoSelecionado) {
 
             this.subirFoto(studentCreado.id!);
             return;
           }
-          this.enrutador.navigate(['/list']);
+          this.irAListado();
         },
         error: (err) => {
           console.error(err);
@@ -136,11 +150,11 @@ export class StudentForm implements OnInit {
 
   subirFoto(id: number): void {
 
-    this.photoService.subirFoto(id, this.selectedFile!)
+    this.photoService.subirFoto(id, this.archivoSelecionado!)
       .subscribe({
 
         next: () => {
-          this.enrutador.navigate(['/list']);
+          this.irAListado();
         },
         error: (err) => {
           console.error('Error al subir foto', err);
@@ -151,23 +165,20 @@ export class StudentForm implements OnInit {
 
 
   onFileSelected(event: Event): void {
-    // es el elemento que disparo el evento
-    // as esto es un input html
     const input = event.target as HTMLInputElement;
     if (!input.files?.length) return;
-    this.selectedFile = input.files[0];
-    if (this.selectedFile.size > 2 * 1024 * 1024) {
+    this.archivoSelecionado = input.files[0];
+    if (this.archivoSelecionado.size > this.tamanoMaximoImagen) {
       this.error = 'la imagen es demasiado grande intenta con otra imagen';
       this.detectorCambios.detectChanges();
       return;
     }
     this.error = '';
-    // preview
     const reader = new FileReader();
     reader.onload = () => {
       this.previewUrl = reader.result as string;
       this.detectorCambios.detectChanges();
     };
-    reader.readAsDataURL(this.selectedFile);
+    reader.readAsDataURL(this.archivoSelecionado);
   }
 }

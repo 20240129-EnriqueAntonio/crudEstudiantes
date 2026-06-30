@@ -15,28 +15,28 @@ import { AuthServiceTs } from '../../Service/auth.service';
   templateUrl: './Students-list.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StudentsList implements OnInit {
+export class StudentsListComponent implements OnInit {
 
   private authService = inject(AuthServiceTs);
   private enrutador = inject(Router);
   private studentService = inject(StudentService);
 
-  students = signal<Students[]>([]);
-  studentSeleccionado = signal<Students | undefined>(undefined);
-  cantidad = signal<number>(0);
+  estudiantes = signal<Students[]>([]);
+  estudianteSeleccionado = signal<Students | undefined>(undefined);
+
+
+  cantidad = computed(() => this.estudiantes().length);
+
 
 
   ngOnInit(): void {
-    this.obtenerEstudiantes();
+    this.cargarEstudiantes();
   }
 
-  obtenerEstudiantes(): void {
+  cargarEstudiantes(): void {
     this.studentService.listar().subscribe({
-      next: (estudiante) => {
-
-        console.log('Estudiantes listados:', estudiante,);
-        this.students.set(Array.isArray(estudiante) ? estudiante : []);
-        this.cantidad.set(this.students().length);
+      next: (estudiantes) => {
+        this.estudiantes.set(Array.isArray(estudiantes) ? estudiantes : []);
       },
       error: (err) => {
         console.error('Error al obtener estudiantes', err)
@@ -51,9 +51,9 @@ export class StudentsList implements OnInit {
     if (!confirmar) return;
     this.studentService.eliminar(id).subscribe({
       next: () => {
-        this.obtenerEstudiantes();
-        if (this.studentSeleccionado()?.id === id) {
-          this.studentSeleccionado.set(undefined);
+        this.cargarEstudiantes();
+        if (this.estudianteSeleccionado()?.id === id) {
+          this.estudianteSeleccionado.set(undefined);
 
         }
       }, error: (err) => {
@@ -67,15 +67,15 @@ export class StudentsList implements OnInit {
     this.enrutador.navigate(['/editar', id])
   }
 
-  detalle(student: Students): void {
-    this.studentSeleccionado.set(student);
+  detalle(estudiante: Students): void {
+    this.estudianteSeleccionado.set(estudiante);
   }
 
   crear(): void {
     this.enrutador.navigate(['/crear']);
   }
 
-  Salir() {
+  cerrarSesion() {
     this.authService.logout().subscribe({
       next: () => {
         this.enrutador.navigate(['']);
